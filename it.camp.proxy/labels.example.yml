@@ -1,0 +1,24 @@
+# Example service labels for any future docker-compose project.
+# 1) Create external network once (Traefik compose does this).
+# 2) Attach the public service to networks: [app-network, web]
+# 3) Copy labels, change Host() and service name.
+
+services:
+  app:
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=web
+      - traefik.http.routers.myapp.rule=Host(`myapp.example.com`)
+      - traefik.http.routers.myapp.entrypoints=web
+      - traefik.http.services.myapp.loadbalancer.server.port=80
+      # Prod HTTPS (after DNS points here):
+      # - traefik.http.routers.myapp-secure.rule=Host(`myapp.example.com`)
+      # - traefik.http.routers.myapp-secure.entrypoints=websecure
+      # - traefik.http.routers.myapp-secure.tls.certresolver=le
+    networks:
+      - app-network
+      - web
+
+networks:
+  web:
+    external: true

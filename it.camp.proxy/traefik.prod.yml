@@ -1,0 +1,32 @@
+# Production Traefik.
+# Domains are behind Cloudflare: do NOT force HTTP→HTTPS on origin
+# (Flexible SSL + origin redirect = loop). Set CF SSL to Full after LE certs.
+
+api:
+  dashboard: false
+
+entryPoints:
+  web:
+    address: ":80"
+  websecure:
+    address: ":443"
+
+providers:
+  docker:
+    endpoint: "unix:///var/run/docker.sock"
+    exposedByDefault: false
+    network: web
+  file:
+    directory: /etc/traefik/dynamic
+    watch: true
+
+certificatesResolvers:
+  le:
+    acme:
+      email: ivanov.vladimir.v@yandex.ru
+      storage: /letsencrypt/acme.json
+      httpChallenge:
+        entryPoint: web
+
+log:
+  level: INFO

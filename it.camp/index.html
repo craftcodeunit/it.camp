@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>it.camp</title>
+  <link rel="icon" href="logo.png">
+  <style>
+    :root {
+      --bg: #0c0b0a;
+      --ink: #f6f1ea;
+      --muted: #a79f94;
+      --on: #f08a3a;
+      --off: #c9845a;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; height: 100%; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 3rem 1.5rem;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+    }
+
+    .scene {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .scene::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 46rem 32rem at 50% 46%, rgba(12, 11, 10, 0.72), transparent 70%);
+    }
+
+    .layer {
+      position: absolute;
+      left: -8%;
+      top: -8%;
+      width: 116%;
+      height: 116%;
+      will-change: transform;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: min(40rem, 100%);
+    }
+
+    .mark {
+      position: relative;
+      width: min(26rem, 86%);
+      margin: 0 0 2.6rem;
+      animation: arrive 0.9s ease both;
+    }
+
+    .glow {
+      position: absolute;
+      left: 36%;
+      top: -55%;
+      width: 8.5rem;
+      height: 8.5rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 150, 48, 0.55), rgba(255, 90, 16, 0.08) 46%, transparent 70%);
+      filter: blur(6px);
+      pointer-events: none;
+      animation: breathe 4.2s ease-in-out infinite;
+    }
+
+    .ember {
+      position: absolute;
+      left: 46%;
+      top: 18%;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #ffc27a;
+      box-shadow: 0 0 6px rgba(255, 160, 60, 0.8);
+      opacity: 0;
+      pointer-events: none;
+      animation: ember 4.8s ease-in infinite;
+    }
+
+    .ember.b { left: 51%; animation-delay: 1.6s; }
+    .ember.c { left: 42%; animation-delay: 3s; width: 2px; height: 2px; }
+
+    .logo {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    blockquote {
+      margin: 0;
+      animation: arrive 0.9s 0.18s ease both;
+    }
+
+    blockquote p {
+      margin: 0;
+      font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    blockquote footer {
+      margin-top: 1.15rem;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .paths {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.6rem;
+      margin: -0.85rem 0 1.7rem;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.01em;
+      animation: arrive 0.9s 0.12s ease both;
+    }
+
+    .paths a {
+      text-decoration: none;
+    }
+
+    .paths a:hover {
+      filter: brightness(1.25);
+    }
+
+    .on { color: var(--on); }
+    .off { color: var(--off); }
+
+    .pair { white-space: nowrap; }
+
+    .faint {
+      color: rgba(246, 241, 234, 0.42);
+      animation: dim 3.6s ease-in-out infinite;
+    }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 0.9; transform: scale(1.08); }
+    }
+
+    @keyframes ember {
+      0% { opacity: 0; transform: translateY(0) scale(1); }
+      18% { opacity: 0.9; }
+      100% { opacity: 0; transform: translateY(-52px) scale(0.35); }
+    }
+
+    @keyframes dim {
+      0%, 100% { opacity: 0.28; }
+      50% { opacity: 0.72; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mark, blockquote, .paths, .faint, .glow, .ember {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <svg class="layer" data-depth="10" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="rgba(246,241,234,0.2)" stroke-width="1.15">
+        <path d="M-80 560 L120 430 L260 510 L420 340 L590 490 L760 300 L940 470 L1120 330 L1300 480 L1560 360"/>
+        <path d="M-80 640 L160 540 L340 620 L520 470 L740 600 L920 450 L1120 590 L1320 470 L1560 560" opacity="0.55"/>
+      </g>
+    </svg>
+    <svg class="layer" data-depth="22" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="rgba(126,176,190,0.38)" stroke-width="1.05">
+        <path d="M-60 700 C160 660, 340 750, 540 700 S900 640, 1120 710 S1400 670, 1540 700"/>
+        <path d="M-60 760 C200 730, 420 820, 660 755 S1040 700, 1280 770 S1500 730, 1560 755"/>
+        <path d="M-60 820 C240 790, 480 870, 740 820 S1120 780, 1560 840"/>
+      </g>
+    </svg>
+    <svg class="layer" data-depth="36" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="rgba(246,241,234,0.22)" stroke-width="1">
+        <path d="M90 150 H250 V270 H160"/>
+        <path d="M250 190 H340"/>
+        <path d="M1100 110 H1320 V250 H1200"/>
+        <path d="M1200 160 H1280"/>
+        <path d="M250 190 L1100 160" opacity="0.35"/>
+      </g>
+      <g fill="rgba(240,138,58,0.85)">
+        <circle cx="90" cy="150" r="3.2"/>
+        <circle cx="340" cy="190" r="2.4"/>
+        <circle cx="1100" cy="110" r="3"/>
+        <circle cx="1320" cy="250" r="2.6"/>
+      </g>
+      <g fill="rgba(246,241,234,0.55)">
+        <circle cx="250" cy="150" r="2.2"/>
+        <circle cx="160" cy="270" r="2.2"/>
+        <circle cx="1200" cy="250" r="2"/>
+      </g>
+    </svg>
+    <svg class="layer" data-depth="54" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="rgba(240,138,58,0.72)" stroke-width="1.35" stroke-linecap="round">
+        <g transform="translate(180 790)">
+          <path d="M-22 34 L20 6"/>
+          <path d="M22 34 L-20 6"/>
+          <path d="M0 6 V-16"/>
+          <path d="M0 -4 C-12 -16, 3 -30, 0 -44"/>
+          <path d="M0 2 C14 -12, 2 -28, 9 -40"/>
+        </g>
+        <g transform="translate(1260 800)">
+          <path d="M-18 28 L16 6"/>
+          <path d="M18 28 L-16 6"/>
+          <path d="M0 6 V-12"/>
+          <path d="M0 -2 C-10 -14, 2 -26, 0 -38"/>
+          <path d="M0 4 C12 -10, 3 -24, 8 -34"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <main>
+    <div class="mark">
+      <span class="glow" aria-hidden="true"></span>
+      <span class="ember" aria-hidden="true"></span>
+      <span class="ember b" aria-hidden="true"></span>
+      <span class="ember c" aria-hidden="true"></span>
+      <img class="logo" src="logo.png" alt="it.camp">
+    </div>
+    <nav class="paths" aria-label="Направления">
+      <a class="on" href="/on">онлайн · разработка цифровых продуктов</a>
+      <a class="off" href="https://t.me/+16Ik_lVXO8dhMDYy" target="_blank" rel="noopener noreferrer">офлайн · цифровой детокс</a>
+    </nav>
+    <blockquote>
+      <p>Два направления одной эффективности: в&nbsp;<span class="pair"><span class="on">on</span> <span class="faint">line</span></span> мы создаём продукты, в&nbsp;<span class="pair"><span class="off">off</span> <span class="faint">line</span></span> возвращаем внимание и&nbsp;ресурс: в&nbsp;нетворкинге обретаем смыслы и&nbsp;идеи, чтобы работать больше и&nbsp;делать продукты лучше.</p>
+      <footer>Иванов Владимир (CEO)</footer>
+    </blockquote>
+  </main>
+  <script>
+    (function () {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) return;
+      var layers = Array.prototype.slice.call(document.querySelectorAll(".layer"));
+      var tx = 0, ty = 0, x = 0, y = 0;
+      window.addEventListener("pointermove", function (e) {
+        tx = e.clientX / window.innerWidth - 0.5;
+        ty = e.clientY / window.innerHeight - 0.5;
+      }, { passive: true });
+      function frame(t) {
+        x += (tx - x) * 0.06;
+        y += (ty - y) * 0.06;
+        var drift = Math.sin(t * 0.00015);
+        for (var i = 0; i < layers.length; i++) {
+          var depth = Number(layers[i].getAttribute("data-depth"));
+          var dx = x * depth + drift * (4 + i * 2);
+          var dy = y * depth * 0.55;
+          layers[i].style.transform = "translate(" + dx.toFixed(2) + "px," + dy.toFixed(2) + "px)";
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

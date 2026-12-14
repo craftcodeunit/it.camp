@@ -1,0 +1,24 @@
+# Shared Traefik — one per machine.
+# Local:  docker compose up -d   (+ override adds dashboard :8080)
+# Prod:   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+services:
+  traefik:
+    image: traefik:v3.6
+    container_name: it.camp-proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./dynamic:/etc/traefik/dynamic:ro
+      - ./letsencrypt:/letsencrypt
+    networks:
+      - web
+
+networks:
+  web:
+    name: web
+    driver: bridge
