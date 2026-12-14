@@ -3,7 +3,7 @@ set -e
 
 cd /var/www/html
 
-if [ -f composer.json ]; then
+if [ -f composer.json ] && [ ! -f vendor/autoload.php ]; then
   composer install --prefer-dist --no-interaction --optimize-autoloader
 fi
 

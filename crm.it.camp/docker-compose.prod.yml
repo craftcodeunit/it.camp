@@ -25,16 +25,25 @@ services:
       - traefik.http.routers.crm-api-secure.priority=100
       - traefik.http.routers.crm-api-secure.tls.certresolver=le
       - traefik.http.services.crm-api.loadbalancer.server.port=80
+      - traefik.http.routers.crm.rule=Host(`crm.it.camp`)
+      - traefik.http.routers.crm.entrypoints=web
+      - traefik.http.routers.crm.priority=1
+      - traefik.http.routers.crm.service=crm-api
+      - traefik.http.routers.crm-secure.rule=Host(`crm.it.camp`)
+      - traefik.http.routers.crm-secure.entrypoints=websecure
+      - traefik.http.routers.crm-secure.priority=1
+      - traefik.http.routers.crm-secure.tls.certresolver=le
+      - traefik.http.routers.crm-secure.service=crm-api
 
   frontend:
     labels:
       - traefik.enable=true
       - traefik.docker.network=web
-      - traefik.http.routers.crm.rule=Host(`crm.it.camp`)
-      - traefik.http.routers.crm.entrypoints=web
-      - traefik.http.routers.crm.priority=1
-      - traefik.http.routers.crm-secure.rule=Host(`crm.it.camp`)
-      - traefik.http.routers.crm-secure.entrypoints=websecure
-      - traefik.http.routers.crm-secure.priority=1
-      - traefik.http.routers.crm-secure.tls.certresolver=le
-      - traefik.http.services.crm.loadbalancer.server.port=80
+      - "traefik.http.routers.crm-spa.rule=Host(`crm.it.camp`) && !Query(`ui`, `web`) && (Query(`ui`, `app`) || HeaderRegexp(`Cookie`, `(?:^|;\\s*)ui=app(?:;|$)`))"
+      - traefik.http.routers.crm-spa.entrypoints=web
+      - traefik.http.routers.crm-spa.priority=50
+      - "traefik.http.routers.crm-spa-secure.rule=Host(`crm.it.camp`) && !Query(`ui`, `web`) && (Query(`ui`, `app`) || HeaderRegexp(`Cookie`, `(?:^|;\\s*)ui=app(?:;|$)`))"
+      - traefik.http.routers.crm-spa-secure.entrypoints=websecure
+      - traefik.http.routers.crm-spa-secure.priority=50
+      - traefik.http.routers.crm-spa-secure.tls.certresolver=le
+      - traefik.http.services.crm-spa.loadbalancer.server.port=80

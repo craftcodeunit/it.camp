@@ -1,0 +1,7 @@
+# Local only. Compose loads this file by itself.
+# Prod uses -f docker-compose.yml -f docker-compose.prod.yml and skips it.
+
+services:
+  traefik:
+    ports:
+      - "8080:8080"
