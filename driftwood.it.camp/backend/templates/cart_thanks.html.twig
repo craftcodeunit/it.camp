@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+{% block title %}Заказ принят · Driftwood{% endblock %}
+{% block body %}
+    <section class="cart-empty">
+        <img src="/img/cart-empty.jpg?v=1" alt="">
+        <h1>Заказ принят</h1>
+        <p>Спасибо. Мы получили заказ и свяжемся с вами по указанному контакту.</p>
+        <a class="cart-empty-link" href="{{ path('catalog') }}">В каталог</a>
+    </section>
+{% endblock %}

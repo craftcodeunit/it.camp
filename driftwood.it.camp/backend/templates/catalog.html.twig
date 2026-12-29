@@ -1,0 +1,80 @@
+{% extends 'base.html.twig' %}
+{% block title %}Каталог · Driftwood{% endblock %}
+{% block head %}
+    {% if products|length %}
+        <link rel="preload" href="/thumbs/{{ products[0].image }}" as="image">
+    {% endif %}
+    <script src="/js/catalog-swipe.js?v=4" defer></script>
+    <script src="/js/catalog-more.js?v=2" defer></script>
+{% endblock %}
+{% block body %}
+    <h1>Каталог</h1>
+    <p class="shop-note">Море годами точило черноморскую палку для вас - основу для творческой идеи и крафтовой поделки. Выберите свою и сделайте уникальную вещь для других.</p>
+    {% set tools_on = sort != 'default' or min or max %}
+    <div class="catalog-bar">
+        <div class="tools{{ tools_on ? ' is-marked' : '' }}">
+            <button class="tools-toggle" type="button" aria-expanded="false" aria-controls="catalog-tools">
+                <svg class="tools-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 6h16M7 12h10M10 18h4"></path>
+                </svg>
+                Фильтр
+                {% if tools_on %}<span class="tools-mark">•</span>{% endif %}
+            </button>
+            <div class="toolbar" id="catalog-tools">
+                <p class="sort">
+                    Сортировать:
+                    <a href="{{ path('catalog', {category: category, min: min, max: max, sort: 'price_asc'}) }}" class="{{ sort == 'price_asc' ? 'on' : '' }}">по цене</a>
+                    <a href="{{ path('catalog', {category: category, min: min, max: max, sort: 'price_desc'}) }}" class="{{ sort == 'price_desc' ? 'on' : '' }}">сначала дороже</a>
+                    <a href="{{ path('catalog', {category: category, min: min, max: max, sort: 'name'}) }}" class="{{ sort == 'name' ? 'on' : '' }}">по названию</a>
+                </p>
+                <form class="filters" method="get">
+                    {% if category %}<input type="hidden" name="category" value="{{ category }}">{% endif %}
+                    <input type="hidden" name="sort" value="{{ sort }}">
+                    <label>от <input type="number" name="min" value="{{ min }}" min="0"></label>
+                    <label>до <input type="number" name="max" value="{{ max }}" min="0"></label>
+                    <button type="submit">Показать</button>
+                </form>
+            </div>
+        </div>
+        <nav class="cats">
+            <a href="{{ path('catalog', {min: min, max: max, sort: sort}) }}" class="{{ category ? '' : 'on' }}">Все</a>
+            {% for item in categories %}
+                <a href="{{ path('catalog', {category: item.slug, min: min, max: max, sort: sort}) }}" class="{{ category == item.slug ? 'on' : '' }}">{{ item.name }}</a>
+            {% endfor %}
+        </nav>
+        <span class="count">{{ total }}</span>
+    </div>
+    <script>
+        document.querySelector('.tools-toggle')?.addEventListener('click', function () {
+            var bar = this.closest('.catalog-bar');
+            var open = bar.classList.toggle('is-open');
+            this.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+    </script>
+    {% if products|length %}
+        <button class="play-cards" type="button">
+            <svg class="play-icon" viewBox="0 0 32 32" aria-hidden="true">
+                <rect x="5.5" y="8" width="13" height="17" rx="2" transform="rotate(-12 12 16.5)"></rect>
+                <rect x="13.5" y="7" width="13" height="17" rx="2" transform="rotate(10 20 15.5)"></rect>
+                <path d="M8 22.5c3.2-1.2 6.4.4 9.2-.6 2.4-.8 4.2.6 7.3-.2"></path>
+                <circle cx="24.5" cy="8.5" r="1.1"></circle>
+                <path d="M24.5 5.8v1.2M24.5 10v1.2M21.8 8.5h1.2M26 8.5h1.2"></path>
+            </svg>
+            Игра карточки-палочки
+        </button>
+        <div class="deck-bar" hidden>
+            <button class="deck-exit" type="button">К списку</button>
+            <span class="deck-hint">смахни карточку</span>
+            <span class="deck-count">1 / {{ total }}</span>
+        </div>
+    {% endif %}
+    <div class="grid" data-total="{{ total }}" data-offset="{{ products|length }}" data-batch="{{ per_page }}" data-mobile="{{ mobile_catalog ? '1' : '0' }}" data-category="{{ category }}" data-min="{{ min }}" data-max="{{ max }}" data-sort="{{ sort }}">
+        {% include 'catalog_cards.html.twig' %}
+        {% if products is empty %}
+            <p>Ничего не нашлось.</p>
+        {% endif %}
+    </div>
+    {% if products|length < total %}
+        <div class="more-sentinel" aria-hidden="true"></div>
+    {% endif %}
+{% endblock %}

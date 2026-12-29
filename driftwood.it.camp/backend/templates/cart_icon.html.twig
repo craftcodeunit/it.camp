@@ -1,0 +1,9 @@
+<svg class="cart-icon" viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M10 14c.4-5.2 2.6-8 6-8s5.6 2.8 6 8"></path>
+    <path class="cart-bag" d="M6.5 14.5h19l-2.2 12.2H8.7L6.5 14.5z"></path>
+    <path d="M8.2 18.2h15.6M7.8 22h16.4"></path>
+    <path d="M11 14.5v12M16 14.5v12M21 14.5v12"></path>
+    {% if full|default(false) %}
+        <path class="cart-item" d="M12.2 13.2 10.4 6.8M16 13V5.6M19.8 13.2l1.8-6.2"></path>
+    {% endif %}
+</svg>

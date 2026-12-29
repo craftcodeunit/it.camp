@@ -1,0 +1,18 @@
+{% for product in products %}
+    <article>
+        {% include 'ruler.html.twig' with { product: product } %}
+        <a href="{{ path('product', {slug: product.slug}) }}">
+            {% include 'stick_image.html.twig' with { src: '/thumbs/' ~ product.image, alt: '«' ~ product.name ~ '»' } %}
+            <h2>«{{ product.name }}»</h2>
+        </a>
+        <p class="kind">{{ product.category.name }} <span class="length">длина {{ product.lengthLabel }} см</span></p>
+        <a class="from-author" href="{{ path('author') }}">послание от автора</a>
+        <p class="price">{{ product.price }} ₽</p>
+        <form method="post" action="{{ path('cart_add', {id: product.id}) }}">
+            <button class="throw" type="submit">
+                {% include 'cart_icon.html.twig' %}
+                Кинуть в корзину
+            </button>
+        </form>
+    </article>
+{% endfor %}

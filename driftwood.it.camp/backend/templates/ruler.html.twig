@@ -1,0 +1,21 @@
+{% set cm = product.lengthCm + 0 %}
+{% set scale = 101 %}
+{% set width = 400 %}
+{% set end = cm / scale * width %}
+{% set detailed = detailed|default(false) %}
+<figure class="ruler{{ detailed ? ' is-wide' : '' }}">
+    <svg viewBox="0 0 400 {{ detailed ? 34 : 22 }}" role="img" aria-label="Длина {{ product.lengthLabel }} сантиметров">
+        <line class="ruler-base" x1="0" y1="3" x2="400" y2="3"></line>
+        {% for step in 0..20 %}
+            {% set x = step * 5 / scale * width %}
+            {% set major = step is divisible by(2) %}
+            <line class="ruler-tick{{ major ? ' is-major' : '' }}" x1="{{ x }}" y1="3" x2="{{ x }}" y2="{{ major ? (detailed ? 16 : 16) : (detailed ? 10 : 10) }}"></line>
+            {% if detailed and major %}
+                <text class="ruler-num" x="{{ x }}" y="30" text-anchor="{{ step == 0 ? 'start' : (step == 20 ? 'end' : 'middle') }}">{{ step * 5 }}</text>
+            {% endif %}
+        {% endfor %}
+        <line class="ruler-span" x1="0" y1="3" x2="{{ end }}" y2="3"></line>
+        <line class="ruler-mark" x1="{{ end }}" y1="0" x2="{{ end }}" y2="18"></line>
+    </svg>
+    <figcaption>длина {{ product.lengthLabel }} см</figcaption>
+</figure>

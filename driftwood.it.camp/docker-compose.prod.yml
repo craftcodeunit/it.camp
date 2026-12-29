@@ -1,0 +1,25 @@
+# Server HTTPS routers (Let's Encrypt via Traefik).
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+
+services:
+  backend:
+    environment:
+      APP_ENV: prod
+      APP_DEBUG: "0"
+      DEFAULT_URI: "https://driftwood.it.camp"
+    mem_limit: 192m
+
+  db:
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --innodb-buffer-pool-size=128M --performance-schema=OFF
+    mem_limit: 384m
+
+  nginx:
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=web
+      - traefik.http.routers.driftwood.rule=Host(`driftwood.it.camp`)
+      - traefik.http.routers.driftwood.entrypoints=web
+      - traefik.http.routers.driftwood-secure.rule=Host(`driftwood.it.camp`)
+      - traefik.http.routers.driftwood-secure.entrypoints=websecure
+      - traefik.http.routers.driftwood-secure.tls.certresolver=le
+      - traefik.http.services.driftwood.loadbalancer.server.port=80

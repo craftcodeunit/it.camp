@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+{% block title %}«{{ product.name }}» · Driftwood{% endblock %}
+{% block head %}
+    <script src="/js/zoom.js" defer></script>
+    <script src="/js/original-photo.js?v=1" defer></script>
+{% endblock %}
+{% block body %}
+    <p class="back"><a href="{{ path('catalog') }}">← Вернуться</a></p>
+    <section class="product">
+        <div class="product-shot">
+            {% include 'ruler.html.twig' with { product: product, detailed: true } %}
+            <div class="zoom" data-zoom>
+                {% include 'stick_image.html.twig' with { src: '/images/' ~ product.image, alt: '«' ~ product.name ~ '»' } %}
+                <span class="lens" hidden></span>
+            </div>
+            {% set photo_stem = product.image|replace({'.jpg': '', '.jpeg': ''}) %}
+            <div class="photo-switch" data-photo-switch data-catalog="/images/{{ product.image }}" data-original="/originals/{{ photo_stem }}.jpg">
+                <p class="photo-switch-note">Оригинал показывает, как палка выглядит в реальности. Нажмите на превью — фото откроется здесь же.</p>
+                <div class="photo-switch-previews">
+                    <button class="photo-preview is-on" type="button" data-photo="catalog" aria-pressed="true">
+                        <img src="/thumbs/{{ product.image }}" alt="">
+                        <span>В каталоге</span>
+                    </button>
+                    <button class="photo-preview" type="button" data-photo="original" aria-pressed="false">
+                        <img src="/original-thumbs/{{ photo_stem }}.jpg" alt="">
+                        <span>Оригинал</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="info">
+            <h1>«{{ product.name }}»</h1>
+            <dl class="specs">
+                <div>
+                    <dt>Категория</dt>
+                    <dd>{{ product.category.name }}</dd>
+                </div>
+                <div>
+                    <dt>Происхождение</dt>
+                    <dd>Черноморское побережье</dd>
+                </div>
+            </dl>
+            <p class="legend">{{ product.legend }}</p>
+            <a class="from-author" href="{{ path('author') }}">
+                <img src="/img/author.jpg" alt="">
+                <span>От автора проекта</span>
+            </a>
+            <p class="price">{{ product.price }} ₽</p>
+            <form method="post" action="{{ path('cart_add', {id: product.id}) }}">
+                <button class="throw" type="submit">
+                    {% include 'cart_icon.html.twig' %}
+                    Кинуть в корзину
+                </button>
+            </form>
+        </div>
+    </section>
+{% endblock %}

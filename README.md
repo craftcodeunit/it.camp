@@ -2,35 +2,29 @@
 
 ## Первый запуск
 
-Из корня репозитория. Сначала шлюз: он создаёт сеть `web`. Первый запуск CRM ставит `vendor` внутри контейнера.
+Из корня репозитория:
+
+```bash
+make up
+```
+
+`make up` смотрит, есть ли у машины адрес `84.243.180.127`. Есть — прод, нет — локально. Принудительно: `ITCAMP_ENV=prod make up` или `ITCAMP_ENV=local make up`.
+
+Сначала поднимается шлюз, он создаёт сеть `web`. Первый запуск CRM ставит `vendor` внутри контейнера.
 
 ### Локально
 
 В `/etc/hosts`:
 
 ```text
-127.0.0.1 local.it.camp local.crm.it.camp
+127.0.0.1 local.it.camp local.crm.it.camp local.driftwood.it.camp
 ```
 
-```bash
-docker compose --project-directory it.camp.proxy up -d
-docker compose --project-directory it.camp up -d
-docker compose --project-directory crm.it.camp up -d --build
-```
-
-Файлы `docker-compose.prod.yml` локально не подключать. Панель шлюза откроется на http://localhost:8080/dashboard/.
+Файлы `docker-compose.prod.yml` не подключаются. Панель шлюза откроется на http://localhost:8080/dashboard/.
 
 ### Продакшен
 
-Строка в `/etc/hosts` не нужна. Шлюз и CRM запускаются с продовым файлом, лендинг — без него.
-
-```bash
-docker compose --project-directory it.camp.proxy -f it.camp.proxy/docker-compose.yml -f it.camp.proxy/docker-compose.prod.yml up -d
-docker compose --project-directory it.camp up -d
-docker compose --project-directory crm.it.camp -f crm.it.camp/docker-compose.yml -f crm.it.camp/docker-compose.prod.yml up -d --build
-```
-
-Продовый файл включает HTTPS и выключает панель Traefik. Явный `-f` не подхватывает локальный `docker-compose.override.yml`, порт 8080 на сервере не открывается.
+Строка в `/etc/hosts` не нужна. Шлюз и CRM запускаются с продовым файлом, лендинг — без него. Продовый файл включает HTTPS и выключает панель Traefik. Порт 8080 на сервере не открывается.
 
 ## Продукты
 
@@ -84,6 +78,14 @@ SPA открывается параметром `ui=app`.
 
 * Локально: http://local.crm.it.camp/?ui=web
 * Продакшен: https://crm.it.camp/?ui=web
+
+### driftwood.it.camp
+#### Палки
+
+Магазин дрифтвуда. Каталог, категории и корзина.
+
+* Локально: http://local.driftwood.it.camp/
+* Продакшен: https://driftwood.it.camp/
 
 ## Инфраструктура
 

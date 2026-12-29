@@ -1,0 +1,19 @@
+<span class="stick-frame">
+    <span class="stick-load" aria-hidden="true">
+        <svg class="stick-load-art" viewBox="0 0 160 64">
+            <path class="stick-load-ground" d="M12 48h136"></path>
+            <path class="stick-load-trail" d="M28 48h70"></path>
+            <g class="stick-load-drag">
+                <path class="stick-load-body" d="M34 40c16-3 34-8 52-6 12 1 22 5 34 3"></path>
+                <path d="M78 35c2-7 8-12 14-14"></path>
+                <path d="M118 37c3 4 4 8 3 12"></path>
+            </g>
+        </svg>
+        <span class="stick-load-caption">Ваша палочка очень красивая — ещё грузится, подождите</span>
+    </span>
+    {% if defer|default(false) %}
+        <img data-src="{{ src }}" alt="{{ alt|default('') }}" onload="this.closest('.stick-frame').classList.add('is-ready')">
+    {% else %}
+        <img src="{{ src }}" alt="{{ alt|default('') }}" onload="this.closest('.stick-frame').classList.add('is-ready')">
+    {% endif %}
+</span>
